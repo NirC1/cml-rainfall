@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cml-rainfall"
+version = "0.1.0"
+description = "Rain-field reconstruction and short-term forecasting from microwave link attenuation"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["rainfall", "microwave links", "inverse problems", "nowcasting"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "torch>=2.6",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["build>=1.2", "pytest>=8", "ruff==0.17.8"]
+
+[project.urls]
+Repository = "https://github.com/NirC1/cml-rainfall"
+Issues = "https://github.com/NirC1/cml-rainfall/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cml_rainfall*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

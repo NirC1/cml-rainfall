@@ -1,0 +1,3 @@
+include docs/method.md docs/forecast.png
+include examples/forecast.py
+recursive-include tests *.py
